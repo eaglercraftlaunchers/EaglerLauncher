@@ -1,3 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Clients - EaglerLauncher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#080811;
+color:white;
+overflow-x:hidden;
+
+}
+
+/* Purple Glows */
+
+body::before{
+
+content:"";
+position:fixed;
+width:900px;
+height:900px;
+left:-350px;
+top:-250px;
+background:radial-gradient(circle,#8a3dff25,transparent 70%);
+pointer-events:none;
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+position:fixed;
+width:800px;
+height:800px;
+right:-300px;
+bottom:-300px;
+background:radial-gradient(circle,#8a3dff22,transparent 70%);
+pointer-events:none;
+z-index:-2;
+
+}
+
+/* NAVBAR */
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:24px 60px;
+
+}
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:12px;
+
+}
+
+.logo img{
+
+width:38px;
+filter:drop-shadow(0 0 15px #8a3dff);
+
+}
+
+.logo h2{
+
+font-size:24px;
+
+}
+
+.logo span{
+
+color:#9f5bff;
+
+}
+
+.links{
+
+display:flex;
+gap:36px;
+
+}
+
+.links a{
+
+text-decoration:none;
+color:#cfcfcf;
+font-size:15px;
+transition:.3s;
+
+}
+
+.links a:hover{
+
+color:white;
+
+}
+
+.active{
+
+color:white !important;
+position:relative;
+
+}
+
+.active::after{
+
+content:"";
+position:absolute;
+bottom:-8px;
+left:0;
+width:100%;
+height:2px;
+background:#9f5bff;
+
+}
+
+.download{
+
+padding:11px 24px;
+border-radius:12px;
+background:linear-gradient(135deg,#7c3dff,#9f5bff);
+text-decoration:none;
+color:white;
+font-weight:600;
+box-shadow:0 0 25px rgba(140,60,255,.45);
+
+}
+
+/* HERO */
+
+.hero{
+
+padding-top:70px;
+text-align:center;
+
+}
+
+.badge{
+
+display:inline-block;
+padding:10px 24px;
+border-radius:999px;
+background:rgba(138,61,255,.08);
+border:1px solid rgba(138,61,255,.25);
+color:#b784ff;
+margin-bottom:25px;
+
+}
+
+.hero h1{
+
+font-size:72px;
+font-weight:800;
+margin-bottom:20px;
+
+}
+
+.hero span{
+
+background:linear-gradient(90deg,#fff,#cfb0ff,#8a3dff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.hero p{
+
+max-width:700px;
+margin:auto;
+color:#bfbfbf;
+font-size:20px;
+line-height:1.7;
+
+}
+
+/* SECTION */
+
+.section{
+
+max-width:1300px;
+margin:120px auto;
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:60px;
+align-items:center;
+padding:0 40px;
+
+}
+
+.image{
+
+border-radius:24px;
+overflow:hidden;
+border:2px solid rgba(138,61,255,.35);
+box-shadow:0 0 35px rgba(138,61,255,.25);
+
+}
+
+.image img{
+
+width:100%;
+display:block;
+
+}
+
+.content h2{
+
+font-size:54px;
+margin-bottom:18px;
+
+}
+
+.content p{
+
+font-size:18px;
+line-height:1.8;
+color:#bdbdbd;
+margin-bottom:30px;
+
+}
+
+.tags{
+
+display:flex;
+gap:14px;
+margin-bottom:30px;
+flex-wrap:wrap;
+
+}
+
+.tag{
+
+padding:9px 18px;
+border-radius:999px;
+background:#151520;
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.version{
+
+border:1px solid #8a3dff;
+color:#cfa8ff;
+
+}
+
+.available{
+
+color:#6cff9f;
+
+}
+
+.buttons{
+
+display:flex;
+gap:18px;
+
+}
+
+.btn{
+
+padding:16px 32px;
+border-radius:14px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+
+}
+
+.primary{
+
+background:linear-gradient(135deg,#7b3cff,#9f5bff);
+color:white;
+box-shadow:0 0 30px rgba(138,61,255,.35);
+
+}
+
+.secondary{
+
+border:1px solid rgba(255,255,255,.08);
+color:white;
+background:#101018;
+
+}
+
+.btn:hover{
+
+transform:translateY(-4px);
+
+}
+
+@media(max-width:950px){
+
+.section{
+
+grid-template-columns:1fr;
+
+}
+
+.hero h1{
+
+font-size:48px;
+
+}
+
+nav{
+
+padding:20px;
+
+}
+
+.links{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<img src="Trasparent.png">
+
+<h2>Eagler<span>Launcher</span></h2>
+
+</div>
+
+<div class="links">
+
+<a href="index.html">Home</a>
+<a class="active" href="clients.html">Clients</a>
+<a href="#">Mods</a>
+<a href="#">Settings</a>
+<a href="#">News</a>
+<a href="#">About</a>
+
+</div>
+
+<a href="#" class="download">⬇ Download</a>
+
+</nav>
+
+<section class="hero">
+
+<div class="badge">
+
+Official Clients
+
+</div>
+
+<h1>
+
+Choose Your <span>Client.</span>
+
+</h1>
+
+<p>
+
+Browse the available Eaglercraft clients and choose the one that
+fits your playstyle.
+
+</p>
+
+</section>
+
+<section class="section">
+
+<div class="image">
+
+<img src="resent.png">
+
+</div>
+
+<div class="content">
+
+<h2>Resent Client</h2>
+
+<p>
+
+Resent Client delivers a polished interface,
+higher FPS, cosmetic support and one of the
+smoothest Eaglercraft experiences available.
+
+</p>
+
+<div class="tags">
+
+<div class="tag version">
+v5.1
+</div>
+
+<div class="tag available">
+ Available
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="#" class="btn primary">
+
+Download
+
+</a>
+
+<a href="#" class="btn secondary">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
 <!-- VANILLA CLIENT -->
 
 <section class="section">
@@ -21,7 +475,7 @@ v1.8.8
 </div>
 
 <div class="tag available">
-🟢 Available
+ Available
 </div>
 
 </div>
