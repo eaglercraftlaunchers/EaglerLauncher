@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EaglerLauncher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#080811;
+color:white;
+overflow-x:hidden;
+
+}
+
+/* Background Glow */
+
+body::before{
+
+content:"";
+position:fixed;
+width:800px;
+height:800px;
+background:radial-gradient(circle,#8a3dff22,transparent 70%);
+left:-250px;
+top:-200px;
+pointer-events:none;
+
+}
+
+body::after{
+
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#8a3dff22,transparent 70%);
+right:-250px;
+bottom:-250px;
+pointer-events:none;
+
+}
+
+/* Navbar */
+
+nav{
+
+width:100%;
+padding:30px 70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+}
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:14px;
+
+}
+
+.logo img{
+
+width:42px;
+filter:drop-shadow(0 0 10px #8a3dff88);
+
+}
+
+.logo h2{
+
+font-size:30px;
+font-weight:700;
+
+}
+
+.logo span{
+
+color:#9d5cff;
+
+}
+
+.links{
+
+display:flex;
+gap:45px;
+
+}
+
+.links a{
+
+text-decoration:none;
+color:#cfcfcf;
+font-size:18px;
+transition:.25s;
+
+}
+
+.links a:hover{
+
+color:white;
+
+}
+
+.download{
+
+padding:15px 34px;
+background:linear-gradient(135deg,#7b3cff,#9e5dff);
+border-radius:14px;
+color:white;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 0 30px rgba(140,60,255,.45);
+transition:.3s;
+
+}
+
+.download:hover{
+
+transform:translateY(-3px);
+
+}
+
+/* Hero */
+
+.hero{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+height:calc(100vh - 120px);
+padding:20px;
+
+}
+
+.tag{
+
+padding:12px 26px;
+border:1px solid rgba(162,95,255,.25);
+background:rgba(138,61,255,.08);
+border-radius:999px;
+color:#b985ff;
+margin-bottom:35px;
+backdrop-filter:blur(15px);
+
+}
+
+.hero h1{
+
+font-size:96px;
+font-weight:800;
+line-height:1.05;
+margin-bottom:30px;
+
+}
+
+.gradient{
+
+background:linear-gradient(90deg,#ffffff,#d8b8ff,#8f45ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.hero p{
+
+max-width:760px;
+font-size:28px;
+line-height:1.7;
+color:#bfbfbf;
+
+}
+
+.buttons{
+
+margin-top:55px;
+display:flex;
+gap:25px;
+
+}
+
+.primary{
+
+padding:20px 45px;
+background:linear-gradient(135deg,#7b3cff,#9d5cff);
+border-radius:18px;
+text-decoration:none;
+color:white;
+font-size:22px;
+font-weight:600;
+box-shadow:0 0 35px rgba(138,61,255,.4);
+transition:.3s;
+
+}
+
+.secondary{
+
+padding:20px 45px;
+border:1px solid #2b2b39;
+border-radius:18px;
+text-decoration:none;
+color:white;
+font-size:22px;
+transition:.3s;
+
+}
+
+.primary:hover,
+.secondary:hover{
+
+transform:translateY(-4px);
+
+}
+
+@media(max-width:1000px){
+
+nav{
+
+padding:25px;
+
+}
+
+.links{
+
+display:none;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<img src="trasparent.png" alt="Logo">
+
+<h2>Eagler<span>Launcher</span></h2>
+
+</div>
+
+<div class="links">
+
+<a href="#">Home</a>
+<a href="#">Clients</a>
+<a href="#">Mods</a>
+<a href="#">Settings</a>
+<a href="#">News</a>
+<a href="#">About</a>
+
+</div>
+
+<a href="#" class="download">⬇ Download</a>
+
+</nav>
+
+<section class="hero">
+
+<div class="tag">
+● EaglerLauncher v1.0.0 is out now
+</div>
+
+<h1>
+Play Eaglercraft.<br>
+<span class="gradient">Redefined.</span>
+</h1>
+
+<p>
+The modern Eaglercraft launcher with a powerful client manager,
+mod support, and a smooth experience built for performance.
+</p>
+
+<div class="buttons">
+
+<a href="#" class="primary">⬇ Download Launcher</a>
+
+<a href="#" class="secondary">View Features</a>
+
+</div>
+
+</section>
+
+</body>
+</html>
