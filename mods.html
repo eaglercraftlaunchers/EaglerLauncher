@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mods - EaglerLauncher</title>
 
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +32,7 @@ content:"";
 position:fixed;
 width:800px;
 height:800px;
-background:radial-gradient(circle,#8a3dff22,transparent 70%);
+background:radial-gradient(circle,rgba(var(--a-rgb),0.13),transparent 70%);
 left:-250px;
 top:-200px;
 pointer-events:none;
@@ -40,7 +43,7 @@ content:"";
 position:fixed;
 width:700px;
 height:700px;
-background:radial-gradient(circle,#8a3dff22,transparent 70%);
+background:radial-gradient(circle,rgba(var(--a-rgb),0.13),transparent 70%);
 right:-250px;
 bottom:-250px;
 pointer-events:none;
@@ -64,7 +67,7 @@ gap:12px;
 
 .logo img{
 width:36px;
-filter:drop-shadow(0 0 10px #8a3dff88);
+filter:drop-shadow(0 0 10px rgba(var(--a-rgb),0.53));
 }
 
 .logo h2{
@@ -73,7 +76,7 @@ font-weight:700;
 }
 
 .logo span{
-color:#9d5cff;
+color:var(--a-main);
 }
 
 .links{
@@ -94,7 +97,7 @@ color:white;
 
 .download{
 padding:11px 24px;
-background:linear-gradient(135deg,#7b3cff,#9d5cff);
+background:linear-gradient(135deg,var(--a-dark),var(--a-main));
 border-radius:12px;
 text-decoration:none;
 color:white;
@@ -150,8 +153,8 @@ backdrop-filter:blur(18px);
 
 .card:hover{
 transform:translateY(-8px);
-border-color:#9d5cff;
-box-shadow:0 0 35px rgba(138,61,255,.35);
+border-color:var(--a-main);
+box-shadow:0 0 35px rgba(var(--a-rgb),.35);
 }
 
 .preview{
@@ -161,15 +164,25 @@ display:flex;
 align-items:center;
 justify-content:center;
 font-size:18px;
-color:#9d5cff;
+color:var(--a-main);
 overflow:hidden;
+}
+
+.preview{
+background:#1f1f1f;
 }
 
 .preview img{
 width:100%;
 height:100%;
-object-fit:cover;
+object-fit:contain;
+image-rendering:pixelated;
 display:block;
+transition:transform .4s cubic-bezier(.22,.61,.36,1);
+}
+
+.card:hover .preview img{
+transform:scale(1.08);
 }
 .content{
 padding:22px;
@@ -194,12 +207,12 @@ margin-bottom:20px;
 }
 
 .badge{
-background:#8a3dff22;
-border:1px solid #8a3dff55;
+background:rgba(var(--a-rgb),0.13);
+border:1px solid rgba(var(--a-rgb),0.33);
 padding:6px 12px;
 border-radius:999px;
 font-size:13px;
-color:#d3b3ff;
+color:var(--a-light);
 }
 
 .status{
@@ -214,7 +227,7 @@ color:#6dff93;
 display:block;
 text-align:center;
 padding:13px;
-background:linear-gradient(135deg,#7b3cff,#9d5cff);
+background:linear-gradient(135deg,var(--a-dark),var(--a-main));
 border-radius:14px;
 text-decoration:none;
 color:white;
@@ -249,16 +262,17 @@ font-size:42px;
 
 <nav>
 
-<div class="logo">
+<a class="logo" href="index.html">
 <img src="Trasparent.png">
 <h2>Eagler<span>Launcher</span></h2>
-</div>
+</a>
 
 <div class="links">
 <a href="index.html">Home</a>
 <a href="clients.html">Clients</a>
 <a href="mods.html">Mods</a>
-<a href="#">Settings</a>
+<a href="features.html">Features</a>
+<a href="settings.html">Settings</a>
 </div>
 
 <a href="clients.html" class="download">Browse Clients</a>
@@ -277,8 +291,8 @@ Discover and download mods to customize your Eaglercraft experience.
 
 <section class="grid">
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/xray.png" alt="X-Ray" loading="lazy"></div>
 <div class="content">
 <h2>X-Ray</h2>
 <p>Reveal hidden ores and blocks beneath the terrain.</p>
@@ -290,8 +304,8 @@ Discover and download mods to customize your Eaglercraft experience.
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/statshub.png" alt="StatsHub" loading="lazy"></div>
 <div class="content">
 <h2>StatsHub</h2>
 <p>Displays useful gameplay statistics through a simple interface.</p>
@@ -299,12 +313,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="StatsHubV3.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/StatsHudV3.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/speed.png" alt="Speed" loading="lazy"></div>
 <div class="content">
 <h2>Speed</h2>
 <p>Increase your movement speed with configurable settings.</p>
@@ -312,12 +326,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="Speed.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/Speed.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/semiautologin.png" alt="Semi Auto Login" loading="lazy"></div>
 <div class="content">
 <h2>Semi Auto Login</h2>
 <p>Automatically fills in login information when supported.</p>
@@ -325,12 +339,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="SemiAutoLogin.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/SemiAutoLogin.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/playervision.png" alt="Player Vision" loading="lazy"></div>
 <div class="content">
 <h2>Player Vision</h2>
 <p>Improves player visibility in different environments.</p>
@@ -338,12 +352,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="player_vision.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/player_vision.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/nofall.png" alt="No Fall" loading="lazy"></div>
 <div class="content">
 <h2>No Fall</h2>
 <p>Prevents fall damage while the mod is active.</p>
@@ -351,12 +365,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="NoFall.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/NoFall.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/moblife.png" alt="MobLife Viewer" loading="lazy"></div>
 <div class="content">
 <h2>MobLife Viewer</h2>
 <p>View the health of nearby mobs during gameplay.</p>
@@ -364,12 +378,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="moblife-viewer.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/moblife-viewer.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/jumpboost.png" alt="Jump Boost" loading="lazy"></div>
 <div class="content">
 <h2>Jump Boost</h2>
 <p>Increase jump height for easier movement.</p>
@@ -377,11 +391,11 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="jump_boost.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/jump_boost.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
+<div class="card" data-reveal>
     <div class="preview">
         <img src="grapplehook.png" alt="Grapple Hook">
     </div>
@@ -396,11 +410,11 @@ Discover and download mods to customize your Eaglercraft experience.
             <div class="status">Available</div>
         </div>
 
-        <a href="grapplehook.js" download class="btn">Download</a>
+        <a href="eaglerforgemods1.8.8/grapplehook.js" download class="btn">Download</a>
     </div>
 </div>
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/fullbright.png" alt="Full Bright" loading="lazy"></div>
 <div class="content">
 <h2>Full Bright</h2>
 <p>Brightens dark areas without placing torches.</p>
@@ -408,12 +422,12 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="fullbright.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/fullbright.js" download class="btn">Download</a>
 </div>
 </div>
 
-<div class="card">
-<div class="preview">Screenshot</div>
+<div class="card" data-reveal>
+<div class="preview"><img src="images/mods/fresheaglergui.png" alt="FreshEaglerGUI" loading="lazy"></div>
 <div class="content">
 <h2>FreshEaglerGUI</h2>
 <p>Modernizes the Eaglercraft interface with a fresh new design.</p>
@@ -421,7 +435,7 @@ Discover and download mods to customize your Eaglercraft experience.
 <div class="badge">v1.8.8</div>
 <div class="status">Available</div>
 </div>
-<a href="FreshEaglerUI.js" download class="btn">Download</a>
+<a href="eaglerforgemods1.8.8/FreshEaglerUI.js" download class="btn">Download</a>
 </div>
 </div>
 
