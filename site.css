@@ -1,0 +1,73 @@
+/* ===== EaglerLauncher shared styles: theme colors, page transitions, settings ===== */
+
+:root{
+--a-dark:#7b3cff;
+--a-main:#9d5cff;
+--a-light:#c9a3ff;
+--a-rgb:138,61,255;
+}
+html[data-accent="blue"]{--a-dark:#2f6bff;--a-main:#4f8dff;--a-light:#a9c6ff;--a-rgb:47,107,255;}
+html[data-accent="green"]{--a-dark:#16a34a;--a-main:#2fcf6a;--a-light:#9cf0bb;--a-rgb:22,163,74;}
+html[data-accent="pink"]{--a-dark:#e0338f;--a-main:#ff5cb0;--a-light:#ffb3da;--a-rgb:224,51,143;}
+html[data-accent="orange"]{--a-dark:#ea6a0c;--a-main:#ff8f3a;--a-light:#ffc79a;--a-rgb:234,106,12;}
+html[data-accent="red"]{--a-dark:#dc2639;--a-main:#ff4d5e;--a-light:#ffadb5;--a-rgb:220,38,57;}
+
+html{scroll-behavior:smooth;background:#080811;}
+
+/* ----- Page transitions ----- */
+/* The navbar stays put; everything below it fades and slides in. */
+body > :not(nav):not(script):not(.toast):not([data-reveal]){
+animation:el-page-in .5s cubic-bezier(.22,.61,.36,1) backwards;
+}
+body > :not(nav):not(script):not(.toast):nth-child(n+3){animation-delay:.06s;}
+body > :not(nav):not(script):not(.toast):nth-child(n+4){animation-delay:.12s;}
+
+body.el-leaving > :not(nav):not(script):not(.toast){
+animation:el-page-out .22s ease-in both;
+}
+
+@keyframes el-page-in{
+from{opacity:0;transform:translateY(18px);filter:blur(4px);}
+to{opacity:1;transform:none;filter:none;}
+}
+@keyframes el-page-out{
+from{opacity:1;transform:none;}
+to{opacity:0;transform:translateY(-10px);}
+}
+
+/* Cards and sections ease in as you scroll down to them */
+.el-reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1);}
+.el-reveal.el-shown{opacity:1;transform:none;}
+
+/* Turned off in Settings (starts off if the device asks for reduced motion) */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after{
+animation:none !important;
+transition:none !important;
+scroll-behavior:auto !important;
+}
+html[data-motion="off"] .el-reveal{opacity:1;transform:none;}
+
+/* Background glow toggle */
+html[data-glow="off"] body::before,
+html[data-glow="off"] body::after{display:none;}
+
+/* Active link in the navbar */
+.links a{position:relative;}
+.links a.active{color:white !important;}
+.links a.active::after{
+content:"";
+position:absolute;
+bottom:-8px;
+left:0;
+width:100%;
+height:2px;
+border-radius:2px;
+background:var(--a-main);
+}
+
+/* Logo hover */
+.logo{text-decoration:none;color:white;}
+.logo img{transition:transform .35s cubic-bezier(.22,.61,.36,1);}
+.logo:hover img{transform:rotate(-8deg) scale(1.08);}

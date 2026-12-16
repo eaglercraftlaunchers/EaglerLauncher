@@ -6,6 +6,9 @@
 
 <title>EaglerLauncher</title>
 
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +38,7 @@ content:"";
 position:fixed;
 width:800px;
 height:800px;
-background:radial-gradient(circle,#8a3dff22,transparent 70%);
+background:radial-gradient(circle,rgba(var(--a-rgb),0.13),transparent 70%);
 left:-250px;
 top:-200px;
 pointer-events:none;
@@ -48,7 +51,7 @@ content:"";
 position:fixed;
 width:700px;
 height:700px;
-background:radial-gradient(circle,#8a3dff22,transparent 70%);
+background:radial-gradient(circle,rgba(var(--a-rgb),0.13),transparent 70%);
 right:-250px;
 bottom:-250px;
 pointer-events:none;
@@ -77,7 +80,7 @@ gap:14px;
 
 .logo img{
     width:36px;
-    filter:drop-shadow(0 0 10px #8a3dff88);
+    filter:drop-shadow(0 0 10px rgba(var(--a-rgb),0.53));
 }
 .logo h2{
     font-size:24px;
@@ -85,7 +88,7 @@ gap:14px;
 }
 .logo span{
 
-color:#9d5cff;
+color:var(--a-main);
 
 }
 
@@ -111,13 +114,13 @@ color:white;
 
 .download{
     padding:11px 24px;
-    background:linear-gradient(135deg,#7b3cff,#9e5dff);
+    background:linear-gradient(135deg,var(--a-dark),var(--a-main));
     border-radius:12px;
     color:white;
     text-decoration:none;
     font-size:15px;
     font-weight:600;
-    box-shadow:0 0 25px rgba(140,60,255,.45);
+    box-shadow:0 0 25px rgba(var(--a-rgb),.45);
     transition:.3s;
 }
 
@@ -144,10 +147,10 @@ margin-top: -80px;
 }
 .tag{
     padding:10px 22px;
-    border:1px solid rgba(162,95,255,.25);
-    background:rgba(138,61,255,.08);
+    border:1px solid rgba(var(--a-rgb),.25);
+    background:rgba(var(--a-rgb),.08);
     border-radius:999px;
-    color:#b985ff;
+    color:var(--a-light);
     font-size:14px;
     margin-bottom:30px;
     backdrop-filter:blur(15px);
@@ -161,7 +164,7 @@ margin-top: -80px;
 
 .gradient{
 
-background:linear-gradient(90deg,#ffffff,#d8b8ff,#8f45ff);
+background:linear-gradient(90deg,#ffffff,var(--a-light),var(--a-main));
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 
@@ -182,13 +185,13 @@ background:linear-gradient(90deg,#ffffff,#d8b8ff,#8f45ff);
 
 .primary{
     padding:16px 34px;
-    background:linear-gradient(135deg,#7b3cff,#9d5cff);
+    background:linear-gradient(135deg,var(--a-dark),var(--a-main));
     border-radius:16px;
     text-decoration:none;
     color:white;
     font-size:18px;
     font-weight:600;
-    box-shadow:0 0 30px rgba(138,61,255,.4);
+    box-shadow:0 0 30px rgba(var(--a-rgb),.4);
     transition:.3s;
 }
 .secondary{
@@ -238,20 +241,18 @@ nav{
 
 <nav>
 
-<div class="logo">
-
+<a class="logo" href="index.html">
 <img src="Trasparent.png" alt="Logo">
-
 <h2>Eagler<span>Launcher</span></h2>
-
-</div>
+</a>
 
 <div class="links">
 
 <a href="index.html">Home</a>
 <a href="clients.html">Clients</a>
 <a href="mods.html">Mods</a>
-<a href="#">Settings</a>
+<a href="features.html">Features</a>
+<a href="settings.html">Settings</a>
 
 </div>
 
@@ -279,7 +280,7 @@ mods, and a smooth experience built for performance.
 
 <a href="clients.html" class="primary"> Download Clients</a>
 
-<a href="#" class="secondary">View Features</a>
+<a href="features.html" class="secondary">View Features</a>
 
 </div>
 
