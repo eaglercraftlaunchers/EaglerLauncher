@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features - EaglerLauncher</title>
+
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#080811;color:white;overflow-x:hidden;}
+body::before{content:"";position:fixed;width:800px;height:800px;background:radial-gradient(circle,rgba(var(--a-rgb),.13),transparent 70%);left:-250px;top:-200px;pointer-events:none;z-index:-1;}
+body::after{content:"";position:fixed;width:700px;height:700px;background:radial-gradient(circle,rgba(var(--a-rgb),.13),transparent 70%);right:-250px;bottom:-250px;pointer-events:none;z-index:-1;}
+nav{width:100%;padding:30px 70px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo img{width:36px;filter:drop-shadow(0 0 10px rgba(var(--a-rgb),.53));}
+.logo h2{font-size:24px;font-weight:700;}
+.logo span{color:var(--a-main);}
+.links{display:flex;gap:45px;}
+.links a{text-decoration:none;color:#cfcfcf;font-size:15px;transition:.25s;}
+.links a:hover{color:white;}
+.download{padding:11px 24px;background:linear-gradient(135deg,var(--a-dark),var(--a-main));border-radius:12px;color:white;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 0 25px rgba(var(--a-rgb),.45);transition:.3s;}
+.download:hover{transform:translateY(-3px);}
+.hero{text-align:center;padding:60px 20px 40px;}
+.tag{display:inline-block;padding:10px 22px;border:1px solid rgba(var(--a-rgb),.25);background:rgba(var(--a-rgb),.08);border-radius:999px;color:var(--a-light);font-size:14px;margin-bottom:24px;}
+.hero h1{font-size:62px;font-weight:800;line-height:1.1;margin-bottom:18px;}
+.gradient{background:linear-gradient(90deg,#ffffff,var(--a-light),var(--a-main));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{max-width:680px;margin:auto;font-size:19px;line-height:1.7;color:#bfbfbf;}
+footer{padding:40px;text-align:center;border-top:1px solid rgba(255,255,255,.06);color:#8d8d8d;font-size:15px;}
+@media(max-width:1000px){nav{padding:20px;}.links{display:none;}.hero h1{font-size:42px;}.hero p{font-size:17px;}}
+
+/* FEATURES */
+.grid{max-width:1200px;margin:0 auto;padding:20px 40px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+.feature{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px;transition:.3s;backdrop-filter:blur(18px);}
+.feature:hover{transform:translateY(-6px);border-color:var(--a-main);box-shadow:0 0 35px rgba(var(--a-rgb),.3);}
+.icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(var(--a-rgb),.14);border:1px solid rgba(var(--a-rgb),.35);margin-bottom:20px;}
+.icon svg{width:26px;height:26px;stroke:var(--a-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.feature h3{font-size:21px;margin-bottom:10px;}
+.feature p{font-size:15px;line-height:1.7;color:#bdbdbd;}
+.feature a{color:var(--a-light);text-decoration:none;font-weight:600;}
+.feature a:hover{text-decoration:underline;}
+
+.strip{max-width:1200px;margin:60px auto;padding:0 40px;}
+.strip h2{font-size:36px;text-align:center;margin-bottom:10px;}
+.strip > p{color:#bdbdbd;text-align:center;margin-bottom:30px;}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+.client{display:block;text-decoration:none;color:white;background:#101018;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;transition:.3s;}
+.client:hover{transform:translateY(-5px);border-color:var(--a-main);}
+.client img{width:100%;height:110px;object-fit:cover;display:block;}
+.client div{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+.client strong{font-size:16px;}
+.client span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(var(--a-rgb),.5);color:var(--a-light);}
+
+.cta{max-width:1200px;margin:40px auto 100px;padding:0 40px;}
+.cta-box{background:#101018;border:1px solid rgba(var(--a-rgb),.25);border-radius:24px;padding:56px 30px;text-align:center;box-shadow:0 0 35px rgba(var(--a-rgb),.18);}
+.cta-box h2{font-size:38px;margin-bottom:14px;}
+.cta-box p{color:#bdbdbd;font-size:17px;margin-bottom:30px;}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.primary,.secondary{padding:15px 32px;border-radius:14px;text-decoration:none;color:white;font-weight:600;transition:.3s;}
+.primary{background:linear-gradient(135deg,var(--a-dark),var(--a-main));box-shadow:0 0 30px rgba(var(--a-rgb),.4);}
+.secondary{border:1px solid #2b2b39;background:#0d0d16;}
+.primary:hover,.secondary:hover{transform:translateY(-4px);}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<a class="logo" href="index.html">
+<img src="Trasparent.png" alt="Logo">
+<h2>Eagler<span>Launcher</span></h2>
+</a>
+
+<div class="links">
+<a href="index.html">Home</a>
+<a href="clients.html">Clients</a>
+<a href="mods.html">Mods</a>
+<a href="features.html">Features</a>
+<a href="settings.html">Settings</a>
+</div>
+
+<a href="clients.html" class="download">Browse Clients</a>
+
+</nav>
+
+<section class="hero">
+<div class="tag">● What you get with EaglerLauncher</div>
+<h1>Everything in <span class="gradient">one launcher.</span></h1>
+<p>Clients, mods and settings for Eaglercraft, all in one place and all running right in your browser.</p>
+</section>
+
+<section class="grid">
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+<h3>Lots of clients</h3>
+<p>Resent, Vanilla 1.8.8, Tuff, Astra Client 2 and EB Client, ready to launch from one page. <a href="clients.html">See clients</a></p>
+</div>
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+<h3>Plays in your browser</h3>
+<p>No installs and no Java. Press Launch and the game opens right in the tab, on any computer or Chromebook.</p>
+</div>
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+<h3>Offline downloads</h3>
+<p>Every client has a Download button, so you can save the game file and play it later without internet.</p>
+</div>
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+<h3>EaglerForge mods</h3>
+<p>X-Ray, Full Bright, Grapple Hook, StatsHub and more, ready to download and load into your game. <a href="mods.html">Browse mods</a></p>
+</div>
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+<h3>Make it yours</h3>
+<p>Pick your accent color, turn animations and background glow on or off, and choose how clients open. <a href="settings.html">Open settings</a></p>
+</div>
+
+<div class="feature" data-reveal>
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<h3>Fast and smooth</h3>
+<p>A light site with smooth page transitions. Pages load ahead of time when you hover a link, so they open instantly.</p>
+</div>
+
+</section>
+
+<section class="strip">
+<h2>Clients you can play</h2>
+<p>Click one to go to the Clients page.</p>
+<div class="clients">
+<a class="client" href="clients.html" data-reveal><img src="resent.png" alt="Resent Client" loading="lazy"><div><strong>Resent</strong><span>v5.1</span></div></a>
+<a class="client" href="clients.html" data-reveal><img src="vanilla.png" alt="Vanilla Eaglercraft" loading="lazy"><div><strong>Vanilla</strong><span>1.8.8</span></div></a>
+<a class="client" href="clients.html" data-reveal><img src="Tuff.png" alt="Tuff Client" loading="lazy"><div><strong>Tuff</strong><span>1.12.2</span></div></a>
+<a class="client" href="clients.html" data-reveal><img src="astra.png" alt="Astra Client 2" loading="lazy"><div><strong>Astra 2</strong><span>1.8.8</span></div></a>
+<a class="client" href="clients.html" data-reveal><img src="ebclient.png" alt="EB Client" loading="lazy"><div><strong>EB Client</strong><span>1.12.2</span></div></a>
+</div>
+</section>
+
+<section class="cta">
+<div class="cta-box" data-reveal>
+<h2>Ready to play?</h2>
+<p>Pick a client and jump in. It only takes a click.</p>
+<div class="cta-buttons">
+<a href="clients.html" class="primary">Download Clients</a>
+<a href="mods.html" class="secondary">Browse Mods</a>
+</div>
+</div>
+</section>
+
+<footer>© 2026 EaglerLauncher. All Rights Reserved.</footer>
+
+</body>
+</html>
