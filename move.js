@@ -1,11 +1,11 @@
-/* EaglerLauncher's main address is eaglerlauncher.pages.dev (Cloudflare Pages). Vercel paused the Vercel copy
+/* EaglerLauncher's main address is eaglerlauncher.chaitya-maddukuri.workers.dev (Cloudflare). Vercel paused the Vercel copy
    until Jan 17 2027 for going over its free limits. This only does anything on a *.vercel.app address once it's back:
    - A new visitor (nothing saved on the Vercel address) is sent straight to the same page on the new site.
    - A returning player stays, because the browser keeps each address's worlds and settings apart and none of it
      would be on the new site. They get a banner with a link to the same page on the new site instead.
    "Saved anything" means any localStorage key or any IndexedDB database (worlds) on the Vercel address. */
 (function () {
-  var HOME = "eaglerlauncher.pages.dev";
+  var HOME = "eaglerlauncher.chaitya-maddukuri.workers.dev";
   if (!/\.vercel\.app$/.test(location.hostname)) return;
   var target = "https://" + HOME + location.pathname + location.search + location.hash;
   var go = function () { location.replace(target); };

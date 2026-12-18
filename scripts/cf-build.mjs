@@ -9,14 +9,15 @@
    client file. Vercel's analytics script only exists on Vercel, so it's left out here (Cloudflare has its own Web
    Analytics, turned on from the dashboard).
 
-   Cloudflare settings: build command "node scripts/cf-build.mjs", build output directory "dist". */
+   Cloudflare settings: build command "node scripts/cf-build.mjs", deploy command "npx wrangler deploy" (wrangler.jsonc).
+   On the older Pages setup: build output directory "dist" instead of a deploy command. */
 import { readdirSync, statSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 
 const OUT = "dist";
 const LIMIT = 25 * 1024 * 1024;
 const CHUNK = 20 * 1024 * 1024;
-const SKIP = new Set([".git", ".github", "node_modules", OUT, "scripts", "vercel.json", ".vercel", "README.md"]);
+const SKIP = new Set([".git", ".github", "node_modules", OUT, "scripts", "vercel.json", ".vercel", "README.md", "wrangler.jsonc", ".wrangler"]);
 const VERCEL = /[ \t]*<script defer src="\/_vercel\/insights\/script\.js"><\/script>\r?\n?/g;
 
 rmSync(OUT, { recursive: true, force: true });
