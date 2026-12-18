@@ -6,6 +6,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eaglerlauncher",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
