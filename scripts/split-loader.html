@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" style="width:100%;height:100%;background:#0b0816">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · EaglerLauncher</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif;color:#ece8fa;background:radial-gradient(circle at 50% 30%,#2b1460,#0b0816 70%)}
+.box{width:min(420px,86vw);text-align:center}
+h1{font-size:22px;margin:0 0 6px}
+p{margin:0 0 18px;color:#b6acd6;font-size:14px}
+.bar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#c77dff);transition:width .2s}
+.err{color:#ff8a9a}
+a{color:#c9b3ff}
+</style>
+</head>
+<body>
+<div class="box"><h1 id="h">Starting __TITLE__</h1><p id="st">Downloading game files… 0%</p><div class="bar"><i id="bar"></i></div></div>
+<script>
+/* Made by scripts/cf-build.mjs. Cloudflare Pages can't hold files over 25 MiB, so this client is stored in parts/.
+   This page downloads the parts and joins them. Normally it then opens the client right here, at the same address,
+   so worlds and settings are saved where they always are. With ?download it saves the whole client file instead. */
+(function () {
+  var PARTS = __PARTS__, SIZE = __SIZE__, FILE = __FILE__;
+  var save = /[?&]download(=|&|$)/.test(location.search);
+  var st = document.getElementById("st"), bar = document.getElementById("bar");
+  if (save) document.getElementById("h").textContent = "Downloading " + FILE;
+  var got = PARTS.map(function () { return 0; });
+  function show() {
+    var n = got.reduce(function (a, b) { return a + b; }, 0), pct = Math.min(100, Math.floor(n / SIZE * 100));
+    st.textContent = (save ? "Getting the file… " : "Downloading game files… ") + pct + "% (" + (n / 1048576).toFixed(0) + " of " + (SIZE / 1048576).toFixed(0) + " MB)";
+    bar.style.width = pct + "%";
+  }
+  function get(i) {
+    return fetch(PARTS[i]).then(function (r) {
+      if (!r.ok) throw new Error(PARTS[i] + ": " + r.status);
+      if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { got[i] = b.byteLength; show(); return [b]; });
+      var reader = r.body.getReader(), chunks = [];
+      return (function pump() {
+        return reader.read().then(function (x) {
+          if (x.done) return chunks;
+          chunks.push(x.value); got[i] += x.value.byteLength; show(); return pump();
+        });
+      })();
+    });
+  }
+  /* two downloads at a time keeps memory and bandwidth reasonable on slower devices */
+  var out = [], next = 0;
+  function worker() { if (next >= PARTS.length) return Promise.resolve(); var i = next++; return get(i).then(function (c) { out[i] = new Blob(c); return worker(); }); }
+  Promise.all([worker(), worker()]).then(function () {
+    bar.style.width = "100%";
+    var all = new Blob(out, { type: "text/html;charset=utf-8" });
+    if (save) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(all); a.download = FILE;
+      document.body.appendChild(a); a.click();
+      st.innerHTML = "Your download has started. <a href=\"clients.html\">Back to clients</a>";
+      return;
+    }
+    st.textContent = "Opening the game…";
+    return all.text().then(function (html) {
+      /* swap this page for the client: same address, so its saves and links work as if it was one file */
+      document.open(); document.write(html); document.close();
+    });
+  }).catch(function (e) {
+    st.className = "err";
+    st.textContent = "Couldn't download the game files (" + e.message + "). Check your connection and reload.";
+  });
+})();
+</script>
+</body>
+</html>
